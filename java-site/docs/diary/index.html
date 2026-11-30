@@ -283,6 +283,54 @@
 ==================================================== */
 var ENTRIES = [
 {
+    date:  '2026-08-30',
+    title: { ja: '改変って、面白い' },
+    body:  { ja: '軍服って良くない？'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-09-24',
+    title: { ja: 'ホームページ開発のめんどくささ' },
+    body:  { ja: '誰かもう手伝ってください。'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-08-03',
+    title: { ja: '誕生日！' },
+    body:  { ja: '何がめでたい？'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-07-21',
+    title: { ja: '今日は何の日！？' },
+    body:  { ja: '何の日ですか？'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-10-24',
+    title: { ja: 'ツイッターフォロワー200人達成！！' },
+    body:  { ja: 'これからもお手ができるキョウスケ a.k.a. Ningäßtをよろしく！'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-10-16',
+    title: { ja: '共テが近いよ！' },
+    body:  { ja: 'だからなんだと言うのだ。'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-10-28',
+    title: { ja: '読書の秋だね' },
+    body:  { ja: 'お前らそろそろピンチョン読めよ'},
+    tags:  [{ ja: '雑談', de: 'Gelaber', fi: 'Höpinää' }]
+  },
+{
+    date:  '2026-11-30',
+    title: { ja: 'マジで更新忘れてた' },
+    body:  { ja: '誰も見てないしええやろ、とは言わんのこう'},
+    tags:  [{ ja: 'サイト更新', de: 'Siteupdate', fi: 'Sivupäivitys' }]
+  },
+{
     date:  '2026-06-28',
     title: { ja: 'VRChat始めました' },
     body:  { ja: 'アバター6000円した'},
@@ -541,16 +589,28 @@ function switchEntryLang(absIdx, newLang) {
 function renderPagination(id, totalPages) {
   var el = document.getElementById(id);
   if (totalPages <= 1) { el.innerHTML = ''; return; }
+
+  var prevDisabled = currentPage <= 1;
+  var nextDisabled = currentPage >= totalPages;
+
+  var WINDOW = 5;
+  var winStart = Math.max(1, currentPage - Math.floor(WINDOW / 2));
+  var winEnd = winStart + WINDOW - 1;
+  if (winEnd > totalPages) {
+    winEnd = totalPages;
+    winStart = Math.max(1, winEnd - WINDOW + 1);
+  }
+
   var nums = '';
-  for (var i = 1; i <= totalPages; i++) {
+  for (var i = winStart; i <= winEnd; i++) {
     nums += '<button class="pagination-num' + (i === currentPage ? ' active' : '') +
       '" onclick="goPage(' + i + ')">' + i + '</button>';
   }
   el.innerHTML =
-    '<button class="pagination-btn"' + (currentPage <= 1 ? ' disabled' : '') +
+    '<button class="pagination-btn"' + (prevDisabled ? ' disabled' : '') +
     ' onclick="goPage(' + (currentPage - 1) + ')">' + ui('prev') + '</button>' +
     '<div class="pagination-nums">' + nums + '</div>' +
-    '<button class="pagination-btn"' + (currentPage >= totalPages ? ' disabled' : '') +
+    '<button class="pagination-btn"' + (nextDisabled ? ' disabled' : '') +
     ' onclick="goPage(' + (currentPage + 1) + ')">' + ui('next') + '</button>';
 }
 
